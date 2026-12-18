@@ -1,0 +1,17 @@
+[Unit]
+Description=CockroachDB
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=cockroach
+Group=cockroach
+UMask=007
+WorkingDirectory=/opt/cockroach
+ExecStart=/opt/cockroach/start.sh
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+Name: setup.machine-cockroach
+Requires: \
+	standard/setup.machine-ubuntu \
+	standard/setup.feature-myx.common \
+
+Provides: \
+	standard/setup.machine-cockroach \
+	\
+	image-install:context-variable:COCKROACH_VERSION:define:v24.1.6 \
+	image-install:context-variable:COCKROACH_DOWNLOAD_BASE:define:https://binaries.cockroachdb.com \
+	\
+	image-install:context-variable:COCKROACH_HTTP_ADDRESS:define:localhost:26280 \
+	image-install:context-variable:COCKROACH_CA_KEY_PATH:define:/root/cockroach-secret/cockroach-ca.key \
+	\
+	image-install:context-variable:COCKROACH_NODE_NAME:ensure: \
+	image-install:context-variable:COCKROACH_NODE_ADVERTISE_ADDRESS:ensure: \
+	image-install:context-variable:COCKROACH_JOIN_ADDRESSES:ensure: \
+	\
+	image-install:exec-update-before:host/install/common-cockroach.0.install.txt \
+	image-install:exec-update-before:host/install/common-cockroach.1.ca.txt \
+	image-install:exec-update-before:host/install/common-cockroach.2.node.txt \
+	image-install:exec-update-after:host/install/common-cockroach.restart.txt \
+
+Keywords: \
+	cockroach \
+	deploy.cockroach \
+
+Includes:

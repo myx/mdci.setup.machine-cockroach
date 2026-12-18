@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -ex
+test `id -u` != 0 && echo 'ERROR: Must be root!' >&2 && exit 1
+
+######################################
+## cockroachdb node
+######################################
+
+## Every value below is a context variable. The node-identity one is declared by
+## the instance project; the cluster-wide ones are declared by this project. An
+## unset value is a resolution fault, never a default - fail loudly rather than
+## start a node into the wrong cluster.
+[ -n "$COCKROACH_NODE_NAME" ] || ( echo "ERROR: COCKROACH_NODE_NAME is not set!" >&2 ; exit 1 )
+[ -n "$COCKROACH_NODE_ADVERTISE_ADDRESS" ] || ( echo "ERROR: COCKROACH_NODE_ADVERTISE_ADDRESS is not set!" >&2 ; exit 1 )
+[ -n "$COCKROACH_JOIN_ADDRESSES" ] || ( echo "ERROR: COCKROACH_JOIN_ADDRESSES is not set!" >&2 ; exit 1 )
+[ -n "$COCKROACH_HTTP_ADDRESS" ] || ( echo "ERROR: COCKROACH_HTTP_ADDRESS is not set!" >&2 ; exit 1 )
+[ -n "$COCKROACH_CA_KEY_PATH" ] || ( echo "ERROR: COCKROACH_CA_KEY_PATH is not set!" >&2 ; exit 1 )
+
+[ "$COCKROACH_NODE_NAME" = "`hostname`" ] || { echo "ERROR: host name mismatch: $COCKROACH_NODE_NAME != `hostname`" >&2 ; exit 1 ; }
+
+test -x /opt/cockroach/cockroach || ( echo "ERROR: install standard/setup.machine-cockroach first!" >&2 ; exit 1 )
+
+cat <<EOF > /opt/cockroach/start.sh
+#!/usr/bin/sh
+cd /opt/cockroach
+./cockroach start \
+--certs-dir=certs \
+--advertise-addr=$COCKROACH_NODE_ADVERTISE_ADDRESS \
+--http-addr $COCKROACH_HTTP_ADDRESS \
+--join=$COCKROACH_JOIN_ADDRESSES \
+--cache=.25 \
+--max-sql-memory=.25
+EOF
+chmod 744 /opt/cockroach/start.sh
+
+mkdir -p /opt/cockroach/certs
+
+## The CA private key is never carried in this tree and never printed. It stays
+## on the bootstrap node, which signs here. A node without it must already hold
+## its certificates, sent by setup.machine-cockroach/sh-scripts/CockroachCluster.sh.
+if test -s "$COCKROACH_CA_KEY_PATH" ; then
+cd /opt/cockroach
+./cockroach cert create-node \
+    "$COCKROACH_NODE_NAME" \
+    "$COCKROACH_NODE_ADVERTISE_ADDRESS" \
+    localhost \
+    127.0.0.1 \
+    --overwrite \
+    --certs-dir=certs \
+    --ca-key="$COCKROACH_CA_KEY_PATH"
+./cockroach cert create-client \
+    root \
+    --overwrite \
+    --certs-dir=certs \
+    --ca-key="$COCKROACH_CA_KEY_PATH"
+else
+    test -s /opt/cockroach/certs/ca.crt && test -s /opt/cockroach/certs/node.crt && test -s /opt/cockroach/certs/node.key || { echo "ERROR: no CA key and no node certificates - run CockroachCluster.sh --create-ca or --send-certs first!" >&2 ; exit 1 ; }
+    cd /opt/cockroach
+fi
+
+chown -R cockroach:cockroach /opt/cockroach/certs

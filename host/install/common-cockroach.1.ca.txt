@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -e
+
+# The cluster CA is created once, on the one node that declares COCKROACH_CA_BOOTSTRAP,
+# and its private key never leaves that node. A key already there is kept.
+if [ "${COCKROACH_CA_BOOTSTRAP:-}" = "YES" ] && ! test -s "$COCKROACH_CA_KEY_PATH" ; then
+	test ! -s /opt/cockroach/certs/ca.crt || { echo "ERROR: ca.crt is present without its key" >&2 ; exit 1 ; }
+	( umask 077 ; mkdir -p "$( dirname "$COCKROACH_CA_KEY_PATH" )" /opt/cockroach/certs )
+	/opt/cockroach/cockroach cert create-ca --certs-dir=/opt/cockroach/certs --ca-key="$COCKROACH_CA_KEY_PATH"
+fi

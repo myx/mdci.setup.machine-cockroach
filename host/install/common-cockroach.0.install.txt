@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -ex
+test `id -u` != 0 && echo 'ERROR: Must be root!' >&2 && exit 1
+which myx.common > /dev/null || ( echo "ERROR: install myx.common first!" >&2 ; exit 1)
+
+myx.common lib/installUser cockroach "cockroachdb pseudo-user"
+
+TMP_DIR=`mktemp -d`
+cd "$TMP_DIR"
+CR_VER=cockroach-${COCKROACH_VERSION}.linux-amd64
+wget -O cockroach.tgz "${COCKROACH_DOWNLOAD_BASE}/$CR_VER.tgz"
+tar -xvf cockroach.tgz
+mkdir -p /opt/cockroach
+cp -r --remove-destination "$CR_VER"/* /opt/cockroach/
+cd /tmp
+rm -rf "$TMP_DIR"

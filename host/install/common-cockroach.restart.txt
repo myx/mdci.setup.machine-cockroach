@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -ex
+
+systemctl enable cockroachdb
+
+chown -R cockroach:cockroach /opt/cockroach
+
+systemctl restart cockroachdb
+
+# A new cluster is initialised once, from the node that holds the CA.
+if [ "${COCKROACH_CA_BOOTSTRAP:-}" = "YES" ]; then
+	sleep 5
+	initResult="$( /opt/cockroach/cockroach init --certs-dir=/opt/cockroach/certs --host="$COCKROACH_NODE_ADVERTISE_ADDRESS:26257" 2>&1 )" || echo "$initResult" | grep -q 'already been initialized' || { echo "$initResult" >&2 ; exit 1 ; }
+	echo "$initResult"
+fi
