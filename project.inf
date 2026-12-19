@@ -1,7 +1,7 @@
 Name: setup.machine-cockroach
 Requires: \
-	standard/setup.machine-ubuntu \
 	standard/setup.feature-myx.common \
+	standard/setup.machine-ubuntu \
 	standard/setup.feature-monit \
 
 Provides: \
