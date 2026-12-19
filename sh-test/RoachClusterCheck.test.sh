@@ -35,8 +35,12 @@ check "the monit check exists" '[ -f "$packageRoot/data/monit/monitrc-cockroach.
 check "the drain command exists" '[ -f "$packageRoot/data/os-commands/roach-drain" ]'
 check "the verify command exists" '[ -f "$packageRoot/data/os-commands/roach-verify" ]'
 check "the backup command exists" '[ -f "$packageRoot/data/os-commands/roach-backup" ]'
+check "the sql command exists" '[ -f "$packageRoot/data/os-commands/roach-sql" ]'
+check "the node-ls command exists" '[ -f "$packageRoot/data/os-commands/roach-node-ls" ]'
 check "the restart rig command exists" '[ -f "$packageRoot/sh-scripts/RoachRestart.fn.sh" ]'
 check "the backup rig command exists" '[ -f "$packageRoot/sh-scripts/RoachBackup.fn.sh" ]'
+check "the sql rig command exists" '[ -f "$packageRoot/sh-scripts/RoachSql.fn.sh" ]'
+check "the node-ls rig command exists" '[ -f "$packageRoot/sh-scripts/RoachNodeLs.fn.sh" ]'
 
 installLine="$( grep -n 'common-cockroach.0.install.txt' "$projectFile" | head -1 | cut -d: -f1 )"
 caLine="$( grep -n 'common-cockroach.1.ca.txt' "$projectFile" | head -1 | cut -d: -f1 )"
@@ -46,6 +50,10 @@ check "fragments run in order: install, ca, node, restart" '[ -n "$installLine" 
 
 for frag in common-cockroach.0.install.txt common-cockroach.1.ca.txt common-cockroach.2.node.txt common-cockroach.restart.txt ; do
 	check "$frag parses under sh" "sh -n '$packageRoot/host/install/$frag'"
+done
+
+for cmd in roach-status roach-node-ls roach-sql roach-drain roach-stop roach-start roach-restart roach-verify roach-maintenance roach-backup roach-restore ; do
+	check "$cmd parses under sh" "sh -n '$packageRoot/data/os-commands/$cmd'"
 done
 
 echo "$failCount failed"
