@@ -13,8 +13,7 @@ cluster-wide values: `COCKROACH_JOIN_ADDRESSES`, `COCKROACH_HTTP_ADDRESS` and
 An instance project keeps only its own per-host values: `COCKROACH_NODE_NAME`,
 `COCKROACH_NODE_ADVERTISE_ADDRESS` and, on the first node,
 `COCKROACH_CA_BOOTSTRAP:define:YES`. Every value that repeats across the cluster
-is declared once, in the namespace layer (`setup.machine-cockroach-mel` in the
-`mel` namespace), never copied into each instance project.
+is declared once, in the namespace layer, never copied into each instance project.
 
 ## Admin and ops commands
 
