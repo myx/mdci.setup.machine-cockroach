@@ -1,0 +1,5 @@
+#!/bin/sh
+## Restart the cockroachdb service, for mdci and for root.
+set -e
+
+sudo systemctl restart cockroachdb

@@ -1,0 +1,7 @@
+#!/bin/sh
+## Gracefully drain this node from the cockroach cluster before maintenance.
+set -e
+CERTS_DIR="${COCKROACH_CERTS_DIR:-/opt/cockroach/certs}"
+SQL_HOST="${COCKROACH_SQL_HOST:-localhost:26257}"
+
+sudo -u cockroach /opt/cockroach/cockroach node drain --certs-dir="$CERTS_DIR" --host="$SQL_HOST"

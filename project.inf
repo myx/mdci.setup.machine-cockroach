@@ -2,6 +2,7 @@ Name: setup.machine-cockroach
 Requires: \
 	standard/setup.machine-ubuntu \
 	standard/setup.feature-myx.common \
+	standard/setup.feature-monit \
 
 Provides: \
 	standard/setup.machine-cockroach \
@@ -11,6 +12,8 @@ Provides: \
 	\
 	image-install:context-variable:COCKROACH_HTTP_ADDRESS:define:localhost:26280 \
 	image-install:context-variable:COCKROACH_CA_KEY_PATH:define:/root/cockroach-secret/cockroach-ca.key \
+	image-install:context-variable:COCKROACH_CERTS_DIR:define:/opt/cockroach/certs \
+	image-install:context-variable:COCKROACH_SQL_HOST:define:localhost:26257 \
 	\
 	image-install:context-variable:COCKROACH_NODE_NAME:ensure: \
 	image-install:context-variable:COCKROACH_NODE_ADVERTISE_ADDRESS:ensure: \
@@ -20,6 +23,13 @@ Provides: \
 	image-install:exec-update-before:host/install/common-cockroach.1.ca.txt \
 	image-install:exec-update-before:host/install/common-cockroach.2.node.txt \
 	image-install:exec-update-after:host/install/common-cockroach.restart.txt \
+	\
+	image-prepare:sync-source-files:**:data/sudoers.d:sudoers.d \
+	image-prepare:sync-source-files:**:data/monit:monit \
+	image-prepare:sync-source-files:**:data/os-commands:os-commands \
+
+Declares: \
+	custom-commands-path:sh-scripts \
 
 Keywords: \
 	cockroach \

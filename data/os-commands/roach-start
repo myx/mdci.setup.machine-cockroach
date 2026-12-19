@@ -1,0 +1,4 @@
+#!/bin/sh
+## Start the cockroachdb service.
+set -e
+sudo systemctl start cockroachdb

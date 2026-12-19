@@ -1,0 +1,3 @@
+mdci ALL=(cockroach) NOPASSWD: /opt/cockroach/cockroach node status *, /opt/cockroach/cockroach node ls *, /opt/cockroach/cockroach node drain *, /opt/cockroach/cockroach sql *, /opt/cockroach/cockroach backup *
+mdci ALL=(cockroach) /opt/cockroach/cockroach restore *
+mdci ALL=(root) NOPASSWD: /usr/bin/systemctl restart cockroachdb, /usr/bin/systemctl stop cockroachdb, /usr/bin/systemctl start cockroachdb

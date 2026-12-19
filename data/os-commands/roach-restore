@@ -1,0 +1,11 @@
+#!/bin/sh
+## Restore a cockroach database from a node-local directory.
+## Takes: <database> <backup-path>
+set -e
+
+DB="${1:?database required}"
+SRC="${2:?backup path required}"
+CERTS_DIR="${COCKROACH_CERTS_DIR:-/opt/cockroach/certs}"
+SQL_HOST="${COCKROACH_SQL_HOST:-localhost:26257}"
+
+sudo -u cockroach /opt/cockroach/cockroach restore DATABASE "$DB" --certs-dir="$CERTS_DIR" --host="$SQL_HOST" FROM "$SRC"

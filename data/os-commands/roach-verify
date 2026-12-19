@@ -1,0 +1,8 @@
+#!/bin/sh
+## Verify this node is live and participating in the cluster.
+set -e
+CERTS_DIR="${COCKROACH_CERTS_DIR:-/opt/cockroach/certs}"
+SQL_HOST="${COCKROACH_SQL_HOST:-localhost:26257}"
+
+sudo -u cockroach /opt/cockroach/cockroach node status --certs-dir="$CERTS_DIR" --host="$SQL_HOST" --format=table
+sudo -u cockroach /opt/cockroach/cockroach sql --certs-dir="$CERTS_DIR" --host="$SQL_HOST" -e "SELECT 1 AS ok" >/dev/null

@@ -1,0 +1,5 @@
+#!/bin/sh
+## Minimal maintenance before a restart: flush fs and truncate stale cockroach logs.
+set -e
+sync
+find /var/log/cockroachdb /opt/cockroach -type f -name '*.log' -size +1M 2>/dev/null | while read -r logFile ; do : > "$logFile" ; done

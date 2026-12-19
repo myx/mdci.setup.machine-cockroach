@@ -1,0 +1,8 @@
+#!/bin/sh
+## The cockroach cluster and node state, for mdci and for root.
+set -e
+
+CERTS_DIR="${COCKROACH_CERTS_DIR:-/opt/cockroach/certs}"
+SQL_HOST="${COCKROACH_SQL_HOST:-localhost:26257}"
+
+sudo -u cockroach /opt/cockroach/cockroach node status --certs-dir="$CERTS_DIR" --host="$SQL_HOST" --format=table
