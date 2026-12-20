@@ -1,0 +1,6 @@
+echo >&2
+echo "  Runs a SQL statement on the cluster's first selected node." >&2
+echo >&2
+echo "  Syntax:" >&2
+echo "    RoachSql.fn.sh <project-selector> <sql> [--no-sleep]" >&2
+echo >&2

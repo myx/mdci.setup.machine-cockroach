@@ -1,0 +1,11 @@
+echo >&2
+echo "  Restarts the cluster nodes gracefully, one node at a time by default." >&2
+echo >&2
+echo "  Syntax:" >&2
+echo "    RoachRestart.fn.sh <project-selector> [--dbms-restart] [--parallel] [--no-sleep]" >&2
+echo >&2
+echo "  Options:" >&2
+echo "    --dbms-restart  only roach-restart, without drain or maintenance" >&2
+echo "    --parallel      restart every node at once" >&2
+echo "    --no-sleep      skip the startup pause" >&2
+echo >&2

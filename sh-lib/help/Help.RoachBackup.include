@@ -1,0 +1,6 @@
+echo >&2
+echo "  Runs a multi-node backup and posts it to the selected mbak sink." >&2
+echo >&2
+echo "  Syntax:" >&2
+echo "    RoachBackup.fn.sh <project-selector> <database> <backup-path> [--no-sleep]" >&2
+echo >&2

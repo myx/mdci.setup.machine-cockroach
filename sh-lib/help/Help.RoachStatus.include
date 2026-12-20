@@ -1,0 +1,6 @@
+echo >&2
+echo "  Runs roach-status on every node the selector names." >&2
+echo >&2
+echo "  Syntax:" >&2
+echo "    RoachStatus.fn.sh <project-selector> [<ExecuteParallel option>...]" >&2
+echo >&2

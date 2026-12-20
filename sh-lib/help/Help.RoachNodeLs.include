@@ -1,0 +1,6 @@
+echo >&2
+echo "  Lists the cluster nodes on the first selected node." >&2
+echo >&2
+echo "  Syntax:" >&2
+echo "    RoachNodeLs.fn.sh <project-selector> [--no-sleep]" >&2
+echo >&2

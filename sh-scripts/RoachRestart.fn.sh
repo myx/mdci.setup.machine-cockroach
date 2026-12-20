@@ -22,6 +22,16 @@ RoachRestart(){
 	[ -z "$MDSC_DETAIL" ] || echo "> $MDSC_CMD $@" >&2
 	set -e
 
+	case "${1:-}" in
+		--help|--help-syntax)
+			echo "📘 syntax: RoachRestart.fn.sh <project-selector> [--dbms-restart] [--parallel] [--no-sleep]" >&2
+			if [ "$1" = "--help" ] ; then
+				. "$( cd "$( dirname "${BASH_SOURCE[0]}" )/../sh-lib/help" && pwd )/Help.RoachRestart.include"
+			fi
+			return 0
+		;;
+	esac
+
 	case "$1" in
 		--select-from-env)
 			shift

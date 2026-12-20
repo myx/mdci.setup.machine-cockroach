@@ -1,0 +1,6 @@
+echo >&2
+echo "  Restores a database on every node the selector names." >&2
+echo >&2
+echo "  Syntax:" >&2
+echo "    RoachRestore.fn.sh <project-selector> <database> <backup-path>" >&2
+echo >&2
